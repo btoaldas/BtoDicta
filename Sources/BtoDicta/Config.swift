@@ -1361,6 +1361,9 @@ struct Config {
     static func redSeguridadDictado() -> Bool {
         (json()["dictado_red_seguridad"] as? Bool) ?? true
     }
+    /// Si un motor devuelve el dictado en otro idioma, repetirlo en local con
+    /// el español fijado (ver GuardiaIdioma).
+    static func dictadoSoloEspanol() -> Bool { (json()["dictado_solo_espanol"] as? Bool) ?? true }
     /// Desde qué fracción del tope se avisa (0,15 = al bajar del 15 %). Solo
     /// aplica a proveedores con tope conocido, como ElevenLabs.
     static func saldoAvisoFraccion() -> Double {

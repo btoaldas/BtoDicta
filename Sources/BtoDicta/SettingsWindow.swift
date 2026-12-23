@@ -144,6 +144,7 @@ final class SettingsModel: ObservableObject {
     @Published var salvaguardaInyeccion: Bool { didSet { Config.set("salvaguarda_inyeccion", to: salvaguardaInyeccion) } }
     @Published var sttStreaming: Bool { didSet { Config.set("stt_streaming", to: sttStreaming) } }
     @Published var busquedaSemantica: Bool { didSet { Config.set("busqueda_semantica", to: busquedaSemantica) } }
+    @Published var dictadoSoloEspanol: Bool { didSet { Config.set("dictado_solo_espanol", to: dictadoSoloEspanol) } }
     @Published var glosarioInteligente: Bool { didSet { Config.set("glosario_inteligente", to: glosarioInteligente) } }
     @Published var modoVivo: Bool { didSet { Config.set("modo_vivo", to: modoVivo) } }
     @Published var modoVivoPausa: Bool { didSet { Config.set("modo_vivo_pausa", to: modoVivoPausa) } }
@@ -250,6 +251,7 @@ final class SettingsModel: ObservableObject {
         salvaguardaInyeccion = Config.salvaguardaInyeccion()
         sttStreaming = Config.sttStreaming()
         busquedaSemantica = Config.busquedaSemantica()
+        dictadoSoloEspanol = Config.dictadoSoloEspanol()
         glosarioInteligente = Config.glosarioInteligente()
         modoVivo = Config.modoVivo()
         modoVivoPausa = Config.modoVivoPausa()
@@ -1109,6 +1111,10 @@ struct SettingsView: View {
                         Divider()
                         Toggle("STT en vivo para la nube (WebSocket)", isOn: $m.sttStreaming)
                         Text("Si tu motor #1 lo soporta (Deepgram, Soniox, AssemblyAI, Speechmatics o Gladia), transcribe EN VIVO por WebSocket — ves el texto mientras hablas — en vez de esperar a soltar la tecla. Necesita la key de ese proveedor. Apagado, transcriben por lotes como el resto. Default apagado.")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Divider()
+                        Toggle("Corregir dictados que salen en otro idioma", isOn: $m.dictadoSoloEspanol)
+                        Text("Algunos motores (Voxtral en vivo, Fish Audio) a veces devuelven en alemán, inglés o chino lo que dictaste en español. Si pasa, repite ese dictado en tu Mac con el español fijado (Whisper), unos segundos más. Apágalo si dictas en otros idiomas.")
                             .font(.caption).foregroundStyle(.secondary)
                         Divider()
                         Toggle("Búsqueda por significado en el Historial (semántica)", isOn: $m.busquedaSemantica)

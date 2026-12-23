@@ -7936,7 +7936,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                          history: HistoryWriter?, modo modoSnapshot: Modo? = nil,
                          contexto: ModoContexto? = nil, vivo: ModoMatch? = nil,
                          activacion: ActivacionVoz.Despertar? = nil,
-                         continuacionDictadoAsistido: Bool = false) {
+                         continuacionDictadoAsistido: Bool = false,
+                         idiomaRevisado: Bool = false) {
         // El completion del failover llega en el hilo del proveedor ganador (apple_speech
         // llega desde un Task). Todo deliver toca AppKit (panel, ícono) → SIEMPRE en main.
         guard Thread.isMainThread else {
@@ -7944,7 +7945,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 self.deliver(raw: raw, wavURL: wavURL, via: proveedor, modelo: modelo,
                              history: history, modo: modoSnapshot, contexto: contexto, vivo: vivo,
                              activacion: activacion,
-                             continuacionDictadoAsistido: continuacionDictadoAsistido)
+                             continuacionDictadoAsistido: continuacionDictadoAsistido,
+                             idiomaRevisado: idiomaRevisado)
+            }
+            return
+        }
+        // Todos los motores entregan por aquí: es el único sitio donde hace
+        // falta comprobar que el dictado no salió en otro idioma.
+        if !idiomaRevisado, let wavURL {
+            GuardiaIdioma.corregir(raw, proveedor: proveedor, wav: .archivo(wavURL), alRepetir: {
+                if !recorder.isRecording { panel.update("⏳ Salió en otro idioma: lo repito en español…") }
+            }) { corregido in
+                self.deliver(raw: corregido?.texto ?? raw, wavURL: wavURL,
+                             via: corregido.map { "\(proveedor) +\($0.motor)" } ?? proveedor, modelo: modelo,
+                             history: history, modo: modoSnapshot, contexto: contexto, vivo: vivo,
+                             activacion: activacion,
+                             continuacionDictadoAsistido: continuacionDictadoAsistido,
+                             idiomaRevisado: true)
             }
             return
         }

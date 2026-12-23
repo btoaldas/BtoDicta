@@ -1924,7 +1924,7 @@ con permisos privados. Para adjuntar logs después de una prueba manual usa
 
 **¿De verdad aprende mis palabras?** Sí. Corrige la palabra ahí donde la pegaste (o selecciónala y pulsa ⌘⇧L en la terminal) y la app guarda la regla sola, 100% local. Ver [sección 14](#14-que-la-app-aprenda-de-ti-aprendizaje).
 
-**¿Puedo dictar en otros idiomas?** BtoDicta está afinada para español latino. Voxtral Realtime detecta el idioma automáticamente; Nemotron soporta 40 idiomas (hoy la app lo fija en español).
+**¿Puedo dictar en otros idiomas?** BtoDicta está afinada para español latino. Si un motor devuelve el dictado en otro idioma, la app lo repite en local con el español fijado; para dictar en otros idiomas, apaga *Ajustes → Avanzado → Corregir dictados que salen en otro idioma*. Voxtral Realtime detecta el idioma automáticamente; Nemotron soporta 40 idiomas (hoy la app lo fija en español).
 
 **¿Qué tan pesada es?** La app pesa ~32 MB. Los modelos locales van de 74 MB (Whisper Tiny) a 3.2 GB (Voxtral 3B) — tú eliges cuáles descargar. Los modelos cargan en RAM solo al dictar y se descargan solos tras ~2 minutos sin uso.
 
