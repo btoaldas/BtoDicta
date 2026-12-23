@@ -7932,6 +7932,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    /// Ejecuta `accion` ya mismo si no hay un dictado grabándose; si lo hay,
+    /// cuando termine.
+    private func cuandoNoSeGrabe(_ accion: @escaping () -> Void) {
+        guard Thread.isMainThread else { DispatchQueue.main.async { self.cuandoNoSeGrabe(accion) }; return }
+        guard recorder.isRecording || iniciandoDictado else { accion(); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.cuandoNoSeGrabe(accion) }
+    }
+
     private func deliver(raw: String, wavURL: URL?, via proveedor: String, modelo: String = "",
                          history: HistoryWriter?, modo modoSnapshot: Modo? = nil,
                          contexto: ModoContexto? = nil, vivo: ModoMatch? = nil,
@@ -7953,15 +7961,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // Todos los motores entregan por aquí: es el único sitio donde hace
         // falta comprobar que el dictado no salió en otro idioma.
         if !idiomaRevisado, let wavURL {
+            var repetido = false
             GuardiaIdioma.corregir(raw, proveedor: proveedor, wav: .archivo(wavURL), alRepetir: {
+                repetido = true
                 if !recorder.isRecording { panel.update("⏳ Salió en otro idioma: lo repito en español…") }
             }) { corregido in
-                self.deliver(raw: corregido?.texto ?? raw, wavURL: wavURL,
-                             via: corregido.map { "\(proveedor) +\($0.motor)" } ?? proveedor, modelo: modelo,
-                             history: history, modo: modoSnapshot, contexto: contexto, vivo: vivo,
-                             activacion: activacion,
-                             continuacionDictadoAsistido: continuacionDictadoAsistido,
-                             idiomaRevisado: true)
+                let entregar = {
+                    self.deliver(raw: corregido?.texto ?? raw, wavURL: wavURL,
+                                 via: corregido.map { "\(proveedor) +\($0.motor)" } ?? proveedor, modelo: modelo,
+                                 history: history, modo: modoSnapshot, contexto: contexto, vivo: vivo,
+                                 activacion: activacion,
+                                 continuacionDictadoAsistido: continuacionDictadoAsistido,
+                                 idiomaRevisado: true)
+                }
+                // Si durante la repetición empezó otro dictado, este espera a que
+                // termine de grabarse: ni se pega en medio ni se pierde.
+                if repetido { self.cuandoNoSeGrabe(entregar) } else { entregar() }
             }
             return
         }
