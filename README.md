@@ -34,6 +34,13 @@ Hecho en Ecuador 🇪🇨 para el español latino — nació porque los dictados
 
 ## Características
 
+### Novedades 0.90.1
+
+- **Tu dictado sale en español.** Algunos motores (Voxtral en vivo, Fish Audio) a veces
+  devolvían en alemán, inglés, hindi o chino lo dictado en español. Ahora BtoDicta lo
+  detecta y repite ese dictado en tu Mac con el español fijado, usando un modelo local
+  por lotes como Whisper. Se apaga en *Ajustes → Avanzado*.
+
 ### Novedades 0.90.0
 
 - **Actas de reunión de verdad.** Graba tu voz y la de la videollamada, separa quién

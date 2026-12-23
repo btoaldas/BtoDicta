@@ -8,11 +8,15 @@ import Foundation
 // compara ambas y no publica si difieren.
 
 enum Version {
-    static let numero = "0.90.0"
-    static let fecha = "2026-11-22"
+    static let numero = "0.90.1"
+    static let fecha = "2026-12-23"
 
     /// Historial literal, la más nueva primero. Se muestra en Créditos.
     static let historial: [(version: String, fecha: String, cambios: [String])] = [
+        ("0.90.1", "2026-12-23", [
+            "CORREGIDO dictados en español que salían en alemán, inglés, hindi o chino con Voxtral en vivo o Fish Audio: ahora se repiten en tu Mac con el español fijado",
+            "NUEVO interruptor en Avanzado, «Corregir dictados que salen en otro idioma», para apagarlo si dictas en otros idiomas",
+        ]),
         ("0.90.0", "2026-11-22", [
             "NUEVO el acta graba también el sonido del equipo (la otra parte de una videollamada) y separa quién habla",
             "NUEVO el acta toma título e invitados de tu agenda y deja el correo de seguimiento como borrador",
